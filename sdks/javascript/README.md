@@ -17,7 +17,7 @@ Guides: [show prices in a visitor's local currency](https://allratestoday.com/do
 - 📡 **Real-Time Data** — Rates updated every 60 seconds
 - 💹 **Mid-Market Rates** — No retail spread or markup baked in
 - 🌍 **160+ Currencies** — Major, minor, and exotic currency pairs
-- 🏛️ **Official Rates Too** — latest tables from [120+ central banks and 50+ tax authorities](https://allratestoday.com/central-bank-rates-api/institutions/) via `officialRates()`, no key needed
+- 🏛️ **Official Rates Too** — latest tables from [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) via `officialRates()`, no key needed
 - 🔷 **Type-Safe** — Full TypeScript support with intelligent autocomplete
 - 🌐 **Universal** — Works seamlessly in Node.js 18+ and modern browsers
 - 🧑‍💻 **Developer-Friendly** — Simple API, extensive documentation, and great DX
@@ -266,7 +266,7 @@ console.log(`$500 = €${rate.to.amount}`);
 
 The methods above return live mid-market rates. For the **official rate an
 institution published** — what invoices, VAT returns, customs declarations and
-audits require — use `officialRates()`. It covers [120+ central banks](https://allratestoday.com/central-bank-rates-api/institutions/) plus HMRC,
+audits require — use `officialRates()`. It covers [141 central banks](https://allratestoday.com/central-bank-rates-api/institutions/) plus HMRC,
 the US Treasury, Swiss BAZG and India's CBIC, and the latest table needs **no API key**:
 
 ```typescript

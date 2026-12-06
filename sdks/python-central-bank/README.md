@@ -6,7 +6,7 @@
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://pypi.org/project/allratestoday-central-bank/)
 [![ECB EUR/USD today](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fallratestoday.com%2Fapi%2Fopen%2Fcentral-bank%2Fecb%3Fsource%3DEUR%26target%3DUSD&query=%24.rate&label=ECB%20EUR%2FUSD&color=0A7E8C&cacheSeconds=3600)](https://allratestoday.com/central-bank-rates-api/ecb/)
 
-**Official exchange rates for Python, as published by [120+ central banks and 50+ tax authorities](https://allratestoday.com/central-bank-rates-api/institutions/) — ECB, Federal Reserve, Bank of Japan, Bank of England, HMRC, US Treasury and more. The latest table of every source works without an API key. Zero dependencies.**
+**Official exchange rates for Python, as published by [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) — ECB, Federal Reserve, Bank of Japan, Bank of England, HMRC, US Treasury and more. The latest table of every source works without an API key. Zero dependencies.**
 
 ## 🚀 Why this package?
 
@@ -117,7 +117,7 @@ cb.availability("ecb", year=2026)     # {"count": ..., "dates": ["2026-01-02", "
 ## 🌍 Covered sources
 
 <!-- sources:start -->
-**[120+ central banks and 50+ tax authorities](https://allratestoday.com/central-bank-rates-api/institutions/)**, including the ECB, Federal Reserve, Bank of England, Bank of Japan, RBI, PBOC, HMRC and the US Treasury. The full list, with every institution's code, country, currencies, history start and latest publication date, is on the [institutions page](https://allratestoday.com/central-bank-rates-api/institutions/).
+**[141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/)**, including the ECB, Federal Reserve, Bank of England, Bank of Japan, RBI, PBOC, HMRC and the US Treasury. The full list, with every institution's code, country, currencies, history start and latest publication date, is on the [institutions page](https://allratestoday.com/central-bank-rates-api/institutions/).
 
 Pass an institution's code as `bank` (e.g. `cb.latest("rbi")`). Every source's latest table is keyless. `sources()` returns the same list in code, with a free key.
 <!-- sources:end -->
