@@ -11,6 +11,8 @@
 
 **React hooks and components for automatically displaying prices in a user's local currency using IP geolocation**
 
+Guide: [show prices in a visitor's local currency](https://allratestoday.com/docs/local-currency-pricing/), covering React, Next.js, static sites, WordPress and Shopify. Free API key: [allratestoday.com/register](https://allratestoday.com/register).
+
 Built with real-time mid-market exchange rates from AllRatesToday (mid-market, 160+ currencies). Perfect for e-commerce sites, pricing pages, and international applications.
 
 ## 🚀 Features

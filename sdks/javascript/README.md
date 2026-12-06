@@ -9,6 +9,8 @@
 
 **Real-time mid-market currency exchange rates for Node.js and browsers. The most elegant way to access 160+ currencies.**
 
+Guides: [show prices in a visitor's local currency](https://allratestoday.com/docs/local-currency-pricing/) (call the keyed endpoints from your server, not the browser) · [Node.js and JavaScript guide](https://allratestoday.com/blog/best-exchange-rate-api-for-nodejs-2026/)
+
 ## 🚀 Why Choose This Client?
 
 - ⚡ **Lightning Fast** — Zero runtime dependencies, pure TypeScript performance
