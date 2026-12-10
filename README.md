@@ -1,5 +1,7 @@
 # AllRatesToday — Exchange Rates API
 
+English | [简体中文](./README-zh-CN.md)
+
 [![Powered by AllRatesToday](https://img.shields.io/badge/Powered%20by-AllRatesToday-orange.svg)](https://allratestoday.com)
 
 **[AllRatesToday](https://allratestoday.com/)** is a free, fast, and reliable REST API for real-time and historical currency exchange rates. Mid-market rates with no retail spread.
