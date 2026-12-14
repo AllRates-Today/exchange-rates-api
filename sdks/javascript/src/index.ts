@@ -283,10 +283,19 @@ export class AllRatesToday {
       headers['Authorization'] = `Bearer ${apiKey}`;
     }
 
-    const response = await fetch(url.toString(), {
-      headers,
-      signal: AbortSignal.timeout(this.timeout),
-    });
+    let response: Response;
+    try {
+      response = await fetch(url.toString(), {
+        headers,
+        signal: AbortSignal.timeout(this.timeout),
+      });
+    } catch (err) {
+      const name = (err as { name?: string })?.name;
+      if (name === 'TimeoutError' || name === 'AbortError') {
+        throw new AllRatesTodayError(`Request timed out after ${this.timeout} ms`);
+      }
+      throw new AllRatesTodayError(`Network error: ${(err as Error)?.message ?? String(err)}`);
+    }
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({ error: response.statusText }));
@@ -466,11 +475,16 @@ export class AllRatesToday {
    * // Build a currency dropdown
    * const options = Object.entries(symbols).map(([code, name]) => ({ code, name }));
    * ```
+   *
+   * **No API key needed**, and the call doesn't count against your quota.
    */
   async symbols(options: RequestOptions = {}): Promise<SymbolsResponse> {
-    const key = this.resolveKey(options.apiKey);
     // The endpoint returns { currencies: [{ code, name, symbol }], count }.
-    const raw = await this.request<{ currencies?: Array<{ code: string; name: string }> }>('/api/v1/symbols', {}, key);
+    const raw = await this.request<{ currencies?: Array<{ code: string; name: string }> }>(
+      '/api/v1/symbols',
+      {},
+      options.apiKey,
+    );
     const symbols: Record<string, string> = {};
     for (const c of raw.currencies ?? []) symbols[c.code] = c.name;
     return { symbols };

@@ -125,9 +125,13 @@ describe('API key validation', () => {
     await expect(noKeyClient.timeSeries('2026-01-01', '2026-03-31')).rejects.toThrow('API key is required');
   });
 
-  it('throws for symbols without key', async () => {
+  it('calls symbols without a key (the endpoint is free)', async () => {
+    const fetchMock = mockFetch({ currencies: [{ code: 'USD', name: 'US Dollar' }] });
+    vi.stubGlobal('fetch', fetchMock);
     const noKeyClient = new AllRatesToday();
-    await expect(noKeyClient.symbols()).rejects.toThrow('API key is required');
+    const result = await noKeyClient.symbols();
+    expect(result).toEqual({ symbols: { USD: 'US Dollar' } });
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBeUndefined();
   });
 });
 
@@ -380,6 +384,19 @@ describe('request construction', () => {
 
     const calledUrl = fetchMock.mock.calls[0][0];
     expect(calledUrl).not.toContain('target=');
+  });
+
+  it('turns a timeout into AllRatesTodayError', async () => {
+    const err = Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' });
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(err));
+    const p = client.latest();
+    await expect(p).rejects.toBeInstanceOf(AllRatesTodayError);
+    await expect(client.latest()).rejects.toThrow('Request timed out after 10000 ms');
+  });
+
+  it('turns a network failure into AllRatesTodayError', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('fetch failed')));
+    await expect(client.latest()).rejects.toThrow('Network error: fetch failed');
   });
 
   it('sets AbortSignal timeout', async () => {

@@ -166,7 +166,7 @@ console.log(result);
 
 ### Available Currencies
 
-Discover all 160+ supported currency symbols and names:
+Discover all 160+ supported currency symbols and names. No API key needed, and the call doesn't count against your quota:
 
 ```typescript
 const data = await client.symbols();
@@ -397,6 +397,7 @@ try {
 | Status | Meaning                              |
 | ------ | ------------------------------------ |
 | —      | Missing API key (thrown before request) |
+| —      | Request timed out or network error   |
 | `401`  | Invalid API key                      |
 | `404`  | Currency code not found              |
 | `429`  | Rate limit exceeded                  |
@@ -526,7 +527,7 @@ console.log({ labels, values });
 | `forDate(date, options?)` | Get rates for a specific historical date (paid plan) |
 | `convert(from, to, amount, options?)` | Convert amount between currencies (historical `date` needs a paid plan) |
 | `timeSeries(start, end, options?)` | Get rates across a custom date range (paid plan) |
-| `symbols(options?)` | List all 160+ supported currency codes and names |
+| `symbols(options?)` | List all 160+ supported currency codes and names — **keyless** |
 | `getRate(from, to, amount?, options?)` | Get a single exchange rate |
 | `getRates(source, target, options?)` | Get rates with full metadata |
 | `getHistoricalRates(source, target, period?, options?)` | Historical rates by preset period (1d/7d/30d/1y; paid plan) |
