@@ -49,12 +49,12 @@
   "devDependencies": {
     "@testing-library/react": "^16.0.0",
     "@types/react": "^19.2.17",
-    "@vitest/coverage-v8": "^4.1.4",
-    "jsdom": "^30.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tsup": "^9.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.4"
+    "vitest": "^5.1.2"
   }
 }
