@@ -144,10 +144,32 @@ class TestApiKeyValidation:
         with pytest.raises(AllRatesTodayError, match="API key is required"):
             c.time_series("2026-01-01", "2026-03-31")
 
-    def test_symbols_without_key(self):
-        c = AllRatesToday()
-        with pytest.raises(AllRatesTodayError, match="API key is required"):
-            c.symbols()
+    @patch("allratestoday.client.urllib.request.urlopen")
+    def test_symbols_without_key(self, mock_urlopen):
+        # The currency list endpoint is free: no key, no Authorization header.
+        mock_urlopen.return_value = mock_response({"currencies": [{"code": "USD", "name": "US Dollar"}]})
+        result = AllRatesToday().symbols()
+        assert result == {"symbols": {"USD": "US Dollar"}}
+        req = mock_urlopen.call_args[0][0]
+        assert req.get_header("Authorization") is None
+
+    @patch("allratestoday.client.urllib.request.urlopen")
+    def test_read_timeout(self, mock_urlopen):
+        mock_urlopen.side_effect = TimeoutError("The read operation timed out")
+        with pytest.raises(AllRatesTodayError, match="timed out after 10 s"):
+            AllRatesToday(api_key="k").latest()
+
+    @patch("allratestoday.client.urllib.request.urlopen")
+    def test_connect_timeout(self, mock_urlopen):
+        mock_urlopen.side_effect = urllib.error.URLError(TimeoutError("timed out"))
+        with pytest.raises(AllRatesTodayError, match="timed out after 10 s"):
+            AllRatesToday(api_key="k").latest()
+
+    @patch("allratestoday.client.urllib.request.urlopen")
+    def test_network_error(self, mock_urlopen):
+        mock_urlopen.side_effect = urllib.error.URLError("Name or service not known")
+        with pytest.raises(AllRatesTodayError, match="Connection error"):
+            AllRatesToday(api_key="k").latest()
 
 
 # ---------------------------------------------------------------------------

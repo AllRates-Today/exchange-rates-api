@@ -96,7 +96,12 @@ class AllRatesToday:
                 msg = f"HTTP {e.code}"
             raise AllRatesTodayError(msg, status=e.code) from e
         except urllib.error.URLError as e:
+            if isinstance(e.reason, TimeoutError):
+                raise AllRatesTodayError(f"Request timed out after {self.timeout} s") from e
             raise AllRatesTodayError(f"Connection error: {e.reason}") from e
+        except TimeoutError as e:
+            # A read timeout is raised directly, not wrapped in URLError.
+            raise AllRatesTodayError(f"Request timed out after {self.timeout} s") from e
 
     @staticmethod
     def _format_date(d: Union[str, date, datetime]) -> str:
@@ -292,10 +297,11 @@ class AllRatesToday:
             # Build a currency list
             for code, name in data["symbols"].items():
                 print(f"{code}: {name}")
+
+        No API key needed, and the call doesn't count against your quota.
         """
-        key = self._resolve_key(api_key)
         # The endpoint returns {"currencies": [{"code", "name", "symbol"}], "count"}.
-        raw = self._request("/api/v1/symbols", {}, key)
+        raw = self._request("/api/v1/symbols", {}, api_key)
         return {"symbols": {c["code"]: c["name"] for c in raw.get("currencies") or []}}
 
     def get_rate(

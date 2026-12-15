@@ -151,7 +151,7 @@ result = client.convert("GBP", "JPY", 500, date=date(2025, 12, 31))
 
 ### Available Currencies
 
-Discover all 160+ supported currency symbols and names:
+Discover all 160+ supported currency symbols and names. No API key needed, and the call doesn't count against your quota:
 
 ```python
 data = client.symbols()
@@ -298,6 +298,7 @@ except AllRatesTodayError as e:
 | `403`  | Your plan does not include this call (history needs a paid plan) |
 | `429`  | Quota or rate limit reached            |
 | `500`  | Server error                           |
+| —      | Request timed out or connection error  |
 
 ---
 
@@ -345,7 +346,7 @@ Countries and bank codes are on the [commercial bank rates](https://allratestoda
 | `for_date(date, base, symbols, api_key)`            | Get rates for a specific historical date (paid plan)       |
 | `convert(from, to, amount, date, api_key)`          | Convert amount (historical date needs a paid plan)         |
 | `time_series(start, end, base, symbols, api_key)`   | Get rates across a custom date range (paid plan)           |
-| `symbols(api_key)`                                  | List all 160+ supported currency codes and names           |
+| `symbols(api_key)`                                  | List all 160+ supported currency codes and names (no key)  |
 | `get_rate(from, to, amount, api_key)`               | Get a single exchange rate                                 |
 | `get_rates(source, target, api_key)`                | Get rates with full metadata                               |
 | `get_historical_rates(source, target, period, api_key)` | Historical rates by preset period (1d/7d/30d/1y; paid plan) |
