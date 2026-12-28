@@ -97,7 +97,7 @@ console.log(data);
 
 ### Historical Exchange Rates
 
-> Historical methods (`forDate`, `timeSeries`, `getHistoricalRates` and `convert` with a `date`) need a paid plan from €4.99/month. Free and trial keys get latest rates only and receive a 403 `historical_requires_paid_plan` for history.
+> Historical methods (`forDate`, `timeSeries`, `getHistoricalRates` and `convert` with a `date`) need the Medium plan or higher, from €9.99/month. Free and trial keys get latest rates only and receive a 403 `historical_requires_paid_plan` for history.
 
 Travel back in time to get rates from any date:
 
@@ -125,7 +125,7 @@ console.log(data);
 
 ### Currency Conversion
 
-Convert any amount between currencies — including historical conversions (paid plans):
+Convert any amount between currencies — including historical conversions (Medium plan and up):
 
 ```typescript
 // Current conversion
@@ -201,7 +201,7 @@ console.log(data);
 
 ### Time Series Data
 
-Get exchange rates over a date range for trend analysis and charting (paid plans):
+Get exchange rates over a date range for trend analysis and charting (Medium plan and up):
 
 ```typescript
 const data = await client.timeSeries('2026-01-01', '2026-03-31', {
@@ -286,7 +286,7 @@ console.log(sources.map((s) => `${s.code} ${s.latest}${s.stale ? ' (stale)' : ''
 ```
 
 Always cite the returned `rate_date` — it is the institution's publication date,
-not the time of your call. Dated tables and history need a paid plan and use
+not the time of your call. Dated tables and history need the Medium plan or higher and use
 `/api/v1/central-bank/{bank}/{date}`; publication calendars work on any key. See the
 [central bank rates API](https://allratestoday.com/central-bank-rates-api/).
 
@@ -317,7 +317,7 @@ Countries and bank codes are listed on the
 
 ### Historical Rates by Period
 
-Get historical rates using preset periods — no date math needed (paid plans):
+Get historical rates using preset periods — no date math needed (Medium plan and up):
 
 ```typescript
 const history = await client.getHistoricalRates('USD', 'EUR', '30d');
@@ -497,7 +497,7 @@ console.log(await getPrice(99.99, 'GBP')); // "78.90 GBP"
 
 ### Historical Chart Data
 
-Needs a paid plan (history is not included in free or trial keys).
+Needs the Medium plan or higher (history is not included in free or trial keys).
 
 ```typescript
 import AllRatesToday from '@allratestoday/sdk';
@@ -524,13 +524,13 @@ console.log({ labels, values });
 | Method | Description |
 | ------ | ----------- |
 | `latest(options?)` | Get latest rates for one or more currencies |
-| `forDate(date, options?)` | Get rates for a specific historical date (paid plan) |
-| `convert(from, to, amount, options?)` | Convert amount between currencies (historical `date` needs a paid plan) |
-| `timeSeries(start, end, options?)` | Get rates across a custom date range (paid plan) |
+| `forDate(date, options?)` | Get rates for a specific historical date (Medium plan and up) |
+| `convert(from, to, amount, options?)` | Convert amount between currencies (historical `date` needs the Medium plan or higher) |
+| `timeSeries(start, end, options?)` | Get rates across a custom date range (Medium plan and up) |
 | `symbols(options?)` | List all 160+ supported currency codes and names — **keyless** |
 | `getRate(from, to, amount?, options?)` | Get a single exchange rate |
 | `getRates(source, target, options?)` | Get rates with full metadata |
-| `getHistoricalRates(source, target, period?, options?)` | Historical rates by preset period (1d/7d/30d/1y; paid plan) |
+| `getHistoricalRates(source, target, period?, options?)` | Historical rates by preset period (1d/7d/30d/1y; Medium plan and up) |
 | `officialRates(bank, options?)` | Latest official table (or one pair) published by a central bank / tax authority — **keyless** |
 | `officialSources(options?)` | Every covered official source with latest publication date and freshness — **keyless** |
 | `bankRates(country, options?)` | Retail buy/sell board rates from commercial banks, by country or one bank (API key) |
@@ -566,7 +566,7 @@ The same rates are available to coding agents and LLM tools without a second int
 - **Claude Code plugin** (no key): `/plugin marketplace add AllRates-Today/claude-code-plugin` then `/plugin install allratestoday@allratestoday`
 - **Hosted MCP endpoint**: `https://allratestoday.com/api/mcp` — Streamable HTTP, keyless, nothing to install
 - **Local MCP servers**: `npx -y @allratestoday/mcp-server` (live mid-market rates) · `npx -y @allratestoday/central-bank-mcp` (official central-bank rates)
-- **Trial key for agents, no signup**: `POST https://allratestoday.com/api/agent/keys` (send `Content-Type: application/json`) returns a 100-call key valid 7 days for latest rates and latest central-bank tables (history and dated tables are paid-plan only); both MCP servers expose it as `request_trial_key`
+- **Trial key for agents, no signup**: `POST https://allratestoday.com/api/agent/keys` (send `Content-Type: application/json`) returns a 100-call key valid 7 days for latest rates and latest central-bank tables (history and dated tables are on the Medium plan and up only); both MCP servers expose it as `request_trial_key`
 - **Daily Reference Rate** (first published 2026-10-12): one fixed USD table per business day, the 16:00 London median of minute samples, never revised — keyless at `https://allratestoday.com/api/open/reference-rate`, `get_reference_rate` in the MCP server
 - Machine-readable site guide: [llms.txt](https://allratestoday.com/llms.txt)
 

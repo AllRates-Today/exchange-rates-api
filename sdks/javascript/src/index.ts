@@ -399,7 +399,7 @@ export class AllRatesToday {
   }
 
   /**
-   * Get exchange rates for a specific historical date. Paid plans only: free and trial keys
+   * Get exchange rates for a specific historical date. Medium plan and up only: free and trial keys
    * get a 403 `historical_requires_paid_plan` error.
    *
    * ```ts
@@ -429,7 +429,7 @@ export class AllRatesToday {
   }
 
   /**
-   * Get exchange rate time series between two dates. Paid plans only: free and trial keys
+   * Get exchange rate time series between two dates. Medium plan and up only: free and trial keys
    * get a 403 `historical_requires_paid_plan` error.
    *
    * ```ts
@@ -506,7 +506,7 @@ export class AllRatesToday {
    * console.log(`ECB ${usd.rate_date}: 1 EUR = ${usd.rate} USD`);
    * ```
    *
-   * Dated tables and history need a paid plan: see `/api/v1/central-bank/{bank}/{date}`.
+   * Dated tables and history need the Medium plan or higher: see `/api/v1/central-bank/{bank}/{date}`.
    */
   async officialRates(
     bank: string,
@@ -642,7 +642,7 @@ export class AllRatesToday {
   }
 
   /**
-   * Get historical rates by period. Paid plans only: free and trial keys
+   * Get historical rates by period. Medium plan and up only: free and trial keys
    * get a 403 `historical_requires_paid_plan` error.
    *
    * ```ts
@@ -679,7 +679,7 @@ export class AllRatesToday {
    * const result = await client.convert('USD', 'EUR', 1000);
    * console.log(`$1,000 = €${result.result}`);
    *
-   * // Historical conversion (paid plans only)
+   * // Historical conversion (Medium plan and up)
    * const result = await client.convert('USD', 'EUR', 1000, { date: '2026-01-15' });
    * console.log(`Rate on Jan 15: ${result.rate}`);
    * ```

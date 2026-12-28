@@ -86,7 +86,7 @@ export class NeedsApiKeyError extends CentralBankError {
  * Works without an API key: {@link CentralBankRates.latest} reads the open,
  * edge-cached endpoint serving each source's most recent published table.
  * Publication calendars and cross-source comparison are metered and need a
- * key; historical dates and series need a paid plan.
+ * key; historical dates and series need the Medium plan or higher.
  *
  * ```ts
  * const cb = new CentralBankRates();               // no key needed
