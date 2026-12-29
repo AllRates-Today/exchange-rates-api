@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AllRatesToday Exchange Rates API",
+  "description": "REST API and official JavaScript/TypeScript, Python, PHP and React SDKs for real-time mid-market exchange rates in 160+ currencies, plus official central bank rates and historical rates.",
+  "excludeFolders": [".astro", ".github"],
+  "excludeFiles": ["README-zh-CN.md"],
+  "rules": [
+    "Send the API key in the header \"Authorization: Bearer YOUR_API_KEY\". Get a free API key at https://allratestoday.com/register.",
+    "Keep the API key on the server, for example in an environment variable. Do not put it in public front-end code.",
+    "The base URL is https://allratestoday.com. Current rates: GET /api/v1/rates?source=USD&target=EUR. The target can be a comma-separated list.",
+    "Historical rates need the Medium plan or higher. Do not build a history feature on a free or Small plan key; those plans cover the latest rates only.",
+    "In JavaScript, getRate returns one object, so read rate.rate. In Python and PHP, without an amount, get_rate and getRate return a list, so read rate[0]['rate'].",
+    "GET /api/v1/symbols lists the supported currencies and needs no API key.",
+    "Handle 401 (missing or invalid API key) and 429 (rate limit or monthly quota exceeded). On 429, back off instead of retrying at once.",
+    "Mid-market rates carry no retail spread, so banks and card providers will charge a different rate. Do not present them as a buy or sell quote."
+  ]
+}
