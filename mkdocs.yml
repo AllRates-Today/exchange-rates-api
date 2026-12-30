@@ -1,0 +1,22 @@
+site_name: AllRatesToday developer docs
+site_description: SDK guides for the AllRatesToday exchange rate API - real-time mid-market, official central bank and commercial bank rates.
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, 'https://allratestoday.readthedocs.io/en/latest/']
+repo_url: https://github.com/AllRates-Today/exchange-rates-api
+docs_dir: docs
+theme:
+  name: material
+  palette: {primary: teal}
+  features: [content.code.copy, navigation.sections]
+markdown_extensions: [admonition, tables, pymdownx.highlight, pymdownx.superfences]
+nav:
+  - Home: index.md
+  - Guides:
+      - Choosing the right rate: guides/choosing-a-rate.md
+      - Storing rates: guides/storing-rates.md
+      - Caching and errors: guides/caching-and-errors.md
+  - SDKs:
+      - JavaScript: sdk/javascript.md
+      - Python: sdk/python.md
+      - PHP: sdk/php.md
+      - Official rates, Python: sdk/central-bank-python.md
+      - Official rates, JavaScript: sdk/central-bank-javascript.md
