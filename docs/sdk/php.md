@@ -29,8 +29,8 @@ echo "\$100 = €{$result['result']}\n";
 
 // Get historical rates (paid plans; free and trial keys get 403 historical_requires_paid_plan)
 $history = $client->getHistoricalRates('USD', 'EUR', '30d');
-foreach ($history['data'] as $point) {
-    echo "{$point['date']}: {$point['rate']}\n";
+foreach ($history['rates'] as $point) {
+    echo "{$point['time']}: {$point['rate']}\n";
 }
 ```
 
