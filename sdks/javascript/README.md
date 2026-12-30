@@ -17,7 +17,7 @@ Guides: [show prices in a visitor's local currency](https://allratestoday.com/do
 - 📡 **Real-Time Data** — Rates updated every 60 seconds
 - 💹 **Mid-Market Rates** — No retail spread or markup baked in
 - 🌍 **160+ Currencies** — Major, minor, and exotic currency pairs
-- 🏛️ **Official Rates Too** — latest tables from [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) via `officialRates()`, no key needed
+- 🏛️ **Official Rates Too** — latest tables from [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) via `officialRates()`, with a free API key
 - 🔷 **Type-Safe** — Full TypeScript support with intelligent autocomplete
 - 🌐 **Universal** — Works seamlessly in Node.js 18+ and modern browsers
 - 🧑‍💻 **Developer-Friendly** — Simple API, extensive documentation, and great DX
@@ -262,15 +262,16 @@ const rate = await client.getRate('USD', 'EUR', 500);
 console.log(`$500 = €${rate.to.amount}`);
 ```
 
-### Official Central-Bank & Tax-Authority Rates (no key needed)
+### Official Central-Bank & Tax-Authority Rates
 
 The methods above return live mid-market rates. For the **official rate an
 institution published** — what invoices, VAT returns, customs declarations and
 audits require — use `officialRates()`. It covers [141 central banks](https://allratestoday.com/central-bank-rates-api/institutions/) plus HMRC,
-the US Treasury, Swiss BAZG and India's CBIC, and the latest table needs **no API key**:
+the US Treasury, Swiss BAZG and India's CBIC, and a free API key covers the latest table of every source.
+Tax and customs sources and some central banks (such as the RBI) return 401 without one.
 
 ```typescript
-const client = new AllRatesToday(); // no key
+const client = new AllRatesToday(process.env.ALLRATES_API_KEY);
 
 // Full ECB reference table
 const table = await client.officialRates('ecb');
@@ -531,7 +532,7 @@ console.log({ labels, values });
 | `getRate(from, to, amount?, options?)` | Get a single exchange rate |
 | `getRates(source, target, options?)` | Get rates with full metadata |
 | `getHistoricalRates(source, target, period?, options?)` | Historical rates by preset period (1d/7d/30d/1y; Medium plan and up) |
-| `officialRates(bank, options?)` | Latest official table (or one pair) published by a central bank / tax authority — **keyless** |
+| `officialRates(bank, options?)` | Latest official table (or one pair) published by a central bank / tax authority (free API key) |
 | `officialSources(options?)` | Every covered official source with latest publication date and freshness — **keyless** |
 | `bankRates(country, options?)` | Retail buy/sell board rates from commercial banks, by country or one bank (API key) |
 

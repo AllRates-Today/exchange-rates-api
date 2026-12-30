@@ -494,7 +494,8 @@ export class AllRatesToday {
    * Latest table of OFFICIAL rates published by a central bank or tax
    * authority (120+ central banks + HMRC, US Treasury, Swiss BAZG). These are
    * the fixed, citable rates for invoicing, tax, customs and accounting — not
-   * live market rates. **No API key needed.**
+   * live market rates. A free API key covers every source; tax and customs
+   * sources and some central banks answer 401 without one.
    *
    * ```ts
    * // Full ECB reference table

@@ -6,12 +6,12 @@
 [![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://pypi.org/project/allratestoday-central-bank/)
 [![ECB EUR/USD today](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fallratestoday.com%2Fapi%2Fopen%2Fcentral-bank%2Fecb%3Fsource%3DEUR%26target%3DUSD&query=%24.rate&label=ECB%20EUR%2FUSD&color=0A7E8C&cacheSeconds=3600)](https://allratestoday.com/central-bank-rates-api/ecb/)
 
-**Official exchange rates for Python, as published by [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) — ECB, Federal Reserve, Bank of Japan, Bank of England, HMRC, US Treasury and more. The latest table of every source works without an API key. Zero dependencies.**
+**Official exchange rates for Python, as published by [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) — ECB, Federal Reserve, Bank of Japan, Bank of England, HMRC, US Treasury and more. A free API key covers the latest table of every source. Zero dependencies.**
 
 ## 🚀 Why this package?
 
 - 🏛️ **Published rates, not estimates** — each number is what a named institution printed, with that institution's own `rate_date`
-- 🔓 **No key for the latest table** — `latest()` reads an open, edge-cached endpoint for any of the [180+ sources](https://allratestoday.com/central-bank-rates-api/institutions/)
+- 🔑 **One free key** — `latest()` returns the newest table of any of the [180+ sources](https://allratestoday.com/central-bank-rates-api/institutions/)
 - 🌍 **One client, every source** — switch from the ECB to HMRC to the Reserve Bank of India by changing one string
 - 🔀 **Published vs derived, always flagged** — computed pairs carry `derived: True` and are never crossed between institutions
 - 📊 **Cross-source comparison** — one pair across every institution with spread statistics
@@ -29,7 +29,7 @@ pip install allratestoday-central-bank
 ```python
 from allratestoday_central_bank import CentralBankRates
 
-cb = CentralBankRates()                  # no API key needed
+cb = CentralBankRates(api_key="art_live_...")   # free key, no card
 pair = cb.latest("ecb", source="EUR", target="USD")
 
 print(pair["rate"], "published", pair["rate_date"])
@@ -53,13 +53,13 @@ pricing, month-end and statutory accounting, and audit evidence.
 For live mid-market rates — price display, checkout, conversion UI — use
 [`allratestoday`](https://pypi.org/project/allratestoday/) instead.
 
-## ⚡ Works without an API key
+## ⚡ Latest tables
 
-`latest()` reads an open, edge-cached endpoint, so the newest published table of
-any source needs no signup:
+A free API key covers the newest table of every source.
+Tax and customs sources and some central banks (such as the RBI) return 401 without one.
 
 ```python
-cb = CentralBankRates()
+cb = CentralBankRates(api_key="art_live_...")
 
 cb.latest("ecb")                                   # full ECB table
 cb.latest("hmrc")                                  # HMRC's published rates
@@ -80,8 +80,8 @@ A pair response looks like this:
 
 ## 🔑 API key
 
-A [free API key](https://allratestoday.com/register) (no card) adds the source
-list, publication calendars and cross-source comparison. Historical dates and
+A [free API key](https://allratestoday.com/register) (no card) covers the latest
+tables, the source list, publication calendars and cross-source comparison. Historical dates and
 time series (`for_date`, `history`) need a [paid plan](https://allratestoday.com/pricing);
 free and trial keys get a 403. Your key and plan live on the
 [dashboard](https://allratestoday.com/profile).

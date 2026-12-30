@@ -13,7 +13,7 @@ npm install @allratestoday/central-bank
 ```ts
 import { CentralBankRates } from '@allratestoday/central-bank';
 
-const cb = new CentralBankRates();                       // no API key needed
+const cb = new CentralBankRates({ apiKey: process.env.ALLRATES_API_KEY });
 const pair = await cb.latest('ecb', { source: 'USD', target: 'EUR' });
 
 console.log(pair.rate, 'published', pair.rate_date);
@@ -37,27 +37,22 @@ pricing, month-end and statutory accounting, and audit evidence.
 For live mid-market rates — price display, checkout, conversion UI — use
 [`@allratestoday/sdk`](https://www.npmjs.com/package/@allratestoday/sdk) instead.
 
-## Works without an API key
+## API key
 
-`latest()` reads an open, edge-cached endpoint, so the newest published table of
-any source needs no signup:
+A [free API key](https://allratestoday.com/register) (no card) covers the newest
+table of every source. Tax and customs sources and some central banks (such as the RBI) return 401 without one.
 
 ```ts
-const cb = new CentralBankRates();
+const cb = new CentralBankRates({ apiKey: process.env.ALLRATES_API_KEY });
 
 await cb.latest('ecb');                                  // full ECB table
 await cb.latest('hmrc');                                 // HMRC's published rates
 await cb.latest('boj', { source: 'USD', target: 'JPY' }); // one pair
 ```
 
-A [free API key](https://allratestoday.com/register) (no card) adds publication
-calendars and cross-source comparison. Historical dates and time series
+The free key also covers publication calendars and cross-source comparison. Historical dates and time series
 (`forDate`, `history`) need the [Medium plan or higher](https://allratestoday.com/pricing);
-free and trial keys get a 403. Pass the key:
-
-```ts
-const cb = new CentralBankRates({ apiKey: process.env.ALLRATES_API_KEY });
-```
+free and trial keys get a 403.
 
 Methods that need one throw `NeedsApiKeyError` — a subclass of
 `CentralBankError` — with sign-up instructions, before making any request.

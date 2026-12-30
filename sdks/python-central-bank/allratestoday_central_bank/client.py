@@ -149,7 +149,8 @@ class CentralBankRates:
     ) -> Dict[str, Any]:
         """Newest published table for one source, or one pair from it.
 
-        Served by the open endpoint, so this works without an API key.
+        A free API key covers every source. Tax and customs sources and some
+        central banks answer 401 without one.
 
         Args:
             bank: Source code, e.g. ``"ecb"``, ``"fed"``, ``"boj"``, ``"hmrc"``.

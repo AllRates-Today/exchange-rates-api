@@ -89,7 +89,7 @@ export class NeedsApiKeyError extends CentralBankError {
  * key; historical dates and series need the Medium plan or higher.
  *
  * ```ts
- * const cb = new CentralBankRates();               // no key needed
+ * const cb = new CentralBankRates({ apiKey: 'art_live_...' }); // free key
  * const pair = await cb.latest('ecb', { source: 'USD', target: 'EUR' });
  * console.log(pair.rate, 'published', pair.rate_date);
  * ```
@@ -152,7 +152,9 @@ export class CentralBankRates {
   // -------------------------------------------------------------------------
 
   /**
-   * Newest published table for one source, or one pair from it. No API key needed.
+   * Newest published table for one source, or one pair from it. A free API key
+   * covers every source; tax and customs sources and some central banks answer
+   * 401 without one.
    *
    * `rate_date` is the publisher's own date and may be earlier than today: most
    * sources publish on business days only. Record the date that comes back, not
