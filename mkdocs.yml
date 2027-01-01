@@ -12,6 +12,7 @@ nav:
   - Home: index.md
   - Guides:
       - Choosing the right rate: guides/choosing-a-rate.md
+      - Central bank codes: guides/central-bank-codes.md
       - Storing rates: guides/storing-rates.md
       - Caching and errors: guides/caching-and-errors.md
   - SDKs:

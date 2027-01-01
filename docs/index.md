@@ -8,7 +8,7 @@
 | Official central bank and tax authority rates | Invoices, VAT, customs, month-end | [Python](sdk/central-bank-python.md), [JavaScript](sdk/central-bank-javascript.md) |
 | Commercial bank buy and sell boards | Comparing what banks actually charge | [Bank exchange rate API](https://allratestoday.com/bank-exchange-rate-api/) |
 
-Not sure which one you need? Read [Choosing the right rate](guides/choosing-a-rate.md).
+Not sure which one you need? Read [Choosing the right rate](guides/choosing-a-rate.md). Looking for a specific central bank? See [Central bank codes](guides/central-bank-codes.md).
 
 ## First request
 
