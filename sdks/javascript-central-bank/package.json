@@ -1,6 +1,6 @@
 {
   "name": "@allratestoday/central-bank",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "Official exchange rates published by 120+ central banks and 50+ tax authorities (ECB, Fed, BOJ, HMRC, US Treasury). Free API key. Zero dependencies.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

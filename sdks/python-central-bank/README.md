@@ -225,3 +225,5 @@ mirrored daily as open data, one CSV per institution:
 ## 📜 License
 
 MIT. Rates are served as published by the named institution; AllRatesToday is not affiliated with any of them.
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>

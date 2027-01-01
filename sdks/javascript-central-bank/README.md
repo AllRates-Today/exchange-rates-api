@@ -145,3 +145,5 @@ async function invoiceTotalInGbp(amountUsd: number, invoiceDate: string) {
 - [GitHub](https://github.com/AllRates-Today/exchange-rates-api)
 
 MIT licensed. Rates are served as published by the named institution; AllRatesToday is not affiliated with any of them.
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
